@@ -27,7 +27,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900">Phone Support</h3>
-                    <p className="text-gray-600">1-800-DAY-NIGHT (329-6444)</p>
+                    <p className="text-gray-600">(516) 968-0205</p>
                     <p className="text-sm text-gray-500">Available 24/7 for your convenience</p>
                   </div>
                 </div>
@@ -38,7 +38,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900">Email Support</h3>
-                    <p className="text-gray-600">support@daynight.com</p>
+                    <p className="text-gray-600">support@daynightsupplies.com</p>
                     <p className="text-sm text-gray-500">Response within 2-4 hours</p>
                   </div>
                 </div>
@@ -60,7 +60,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900">Office Address</h3>
-                    <p className="text-gray-600">123 Commerce Street<br />New York, NY 10001</p>
+                    <p className="text-gray-600">Long Island, NY 11580</p>
                     <p className="text-sm text-gray-500">Visit us Monday - Friday, 9 AM - 6 PM</p>
                   </div>
                 </div>

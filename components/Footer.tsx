@@ -19,10 +19,10 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4">Customer Service</h3>
             <ul className="space-y-2">
-              <li className="text-gray-300">📞 1-800-DAY-NIGHT</li>
-              <li className="text-gray-300">✉️ support@daynight.com</li>
+              <li className="text-gray-300">📞 (516) 968-0205</li>
+              <li className="text-gray-300">✉️ support@daynightsupplies.com</li>
               <li className="text-gray-300">🕒 24/7 Support Available</li>
-              <li className="text-gray-300">📍 123 Commerce St, NY 10001</li>
+              <li className="text-gray-300">📍 Long Island, NY 11580</li>
             </ul>
           </div>
           

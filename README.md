@@ -83,6 +83,12 @@ The app uses Vercel Postgres (free tier). After deployment:
 - ✅ Database integration
 - ✅ API endpoints
 
+## Contact Information
+
+- **Phone**: (516) 968-0205
+- **Email**: support@daynightsupplies.com
+- **Address**: Long Island, NY 11580
+
 ## Next Steps
 
 - Add user authentication

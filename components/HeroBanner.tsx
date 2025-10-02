@@ -5,22 +5,22 @@ import { useState, useEffect } from 'react'
 
 const slides = [
   {
-    title: "Fall Sale - Up to 40% OFF",
-    subtitle: "Shop your daily essentials at unbeatable prices",
-    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=600&fit=crop",
-    cta: "Shop Now"
+    title: "Fashion & Clothing",
+    subtitle: "Discover the latest trends and timeless styles",
+    image: "https://images.unsplash.com/photo-1445205170230-053b83016050?w=1200&h=600&fit=crop",
+    cta: "Shop Fashion"
   },
   {
-    title: "Free Shipping on Orders $50+",
-    subtitle: "Get your favorites delivered to your door",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=600&fit=crop",
-    cta: "Start Shopping"
+    title: "Electronics & Accessories",
+    subtitle: "Latest tech gadgets and accessories",
+    image: "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1200&h=600&fit=crop",
+    cta: "Shop Electronics"
   },
   {
-    title: "New Arrivals Weekly",
-    subtitle: "Discover the latest products for your home",
-    image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&h=600&fit=crop",
-    cta: "Explore New"
+    title: "Home Essentials",
+    subtitle: "Everything you need for your perfect home",
+    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&h=600&fit=crop",
+    cta: "Shop Home"
   }
 ]
 

@@ -1,9 +1,10 @@
 {
   "/page": "app/page.js",
-  "/categories/page": "app/categories/page.js",
   "/bestsellers/page": "app/bestsellers/page.js",
-  "/new/page": "app/new/page.js",
   "/contact/page": "app/contact/page.js",
-  "/category/home-essentials/page": "app/category/home-essentials/page.js",
-  "/category/electronics/page": "app/category/electronics/page.js"
+  "/privacy/page": "app/privacy/page.js",
+  "/deals/page": "app/deals/page.js",
+  "/faq/page": "app/faq/page.js",
+  "/new/page": "app/new/page.js",
+  "/categories/page": "app/categories/page.js"
 }
