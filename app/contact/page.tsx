@@ -107,21 +107,21 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-200 mb-2">
                       Email Address
                     </label>
                     <input
                       type="email"
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      className="w-full px-3 py-2 bg-gray-600 border border-gray-500 text-gray-100 placeholder-gray-400 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       placeholder="john@example.com"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-200 mb-2">
                       Subject
                     </label>
-                    <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                    <select className="w-full px-3 py-2 bg-gray-600 border border-gray-500 text-gray-100 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
                       <option>General Inquiry</option>
                       <option>Order Support</option>
                       <option>Product Question</option>
@@ -132,12 +132,12 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-200 mb-2">
                       Message
                     </label>
                     <textarea
                       rows={5}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      className="w-full px-3 py-2 bg-gray-600 border border-gray-500 text-gray-100 placeholder-gray-400 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       placeholder="How can we help you today?"
                     ></textarea>
                   </div>
@@ -155,25 +155,25 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <div className="bg-white py-16">
+      <div className="bg-gray-900 py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-8">Frequently Asked Questions</h2>
+          <h2 className="text-2xl font-bold text-gray-100 mb-8">Frequently Asked Questions</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">What are your shipping options?</h3>
-              <p className="text-gray-600 text-sm">We offer free standard shipping on orders over $50, with express options available.</p>
+              <h3 className="font-semibold text-gray-100 mb-2">What are your shipping options?</h3>
+              <p className="text-gray-300 text-sm">We offer free standard shipping on orders over $50, with express options available.</p>
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">What is your return policy?</h3>
-              <p className="text-gray-600 text-sm">Easy 30-day returns on all items in original condition with receipt.</p>
+              <h3 className="font-semibold text-gray-100 mb-2">What is your return policy?</h3>
+              <p className="text-gray-300 text-sm">Easy 30-day returns on all items in original condition with receipt.</p>
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">Do you offer international shipping?</h3>
-              <p className="text-gray-600 text-sm">Currently we ship within the US, with international expansion planned for 2024.</p>
+              <h3 className="font-semibold text-gray-100 mb-2">Do you offer international shipping?</h3>
+              <p className="text-gray-300 text-sm">Currently we ship within the US, with international expansion planned for 2024.</p>
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">How can I track my order?</h3>
-              <p className="text-gray-600 text-sm">You'll receive a tracking number via email once your order ships.</p>
+              <h3 className="font-semibold text-gray-100 mb-2">How can I track my order?</h3>
+              <p className="text-gray-300 text-sm">You'll receive a tracking number via email once your order ships.</p>
             </div>
           </div>
         </div>

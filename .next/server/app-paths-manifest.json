@@ -1,8 +1,9 @@
 {
   "/page": "app/page.js",
   "/bestsellers/page": "app/bestsellers/page.js",
-  "/new/page": "app/new/page.js",
   "/deals/page": "app/deals/page.js",
   "/contact/page": "app/contact/page.js",
-  "/category/health-wellness/page": "app/category/health-wellness/page.js"
+  "/category/health-wellness/page": "app/category/health-wellness/page.js",
+  "/categories/page": "app/categories/page.js",
+  "/new/page": "app/new/page.js"
 }
