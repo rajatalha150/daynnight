@@ -41,9 +41,9 @@ const categories = [
 
 export default function FeaturedCategories() {
   return (
-    <section className="py-16 bg-gray-50">
+    <section className="py-16 bg-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+        <h2 className="text-3xl font-bold text-center text-gray-100 mb-12">
           Shop by Category
         </h2>
         
@@ -54,7 +54,7 @@ export default function FeaturedCategories() {
               <a
                 key={category.name}
                 href={category.href}
-                className="group bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+                className="group bg-gray-700 rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden"
               >
                 <div className="aspect-square relative overflow-hidden">
                   <img
@@ -68,7 +68,7 @@ export default function FeaturedCategories() {
                   </div>
                 </div>
                 <div className="p-4 text-center">
-                  <h3 className="font-medium text-gray-900 group-hover:text-primary-500 transition-colors">
+                  <h3 className="font-medium text-gray-100 group-hover:text-primary-400 transition-colors">
                     {category.name}
                   </h3>
                 </div>

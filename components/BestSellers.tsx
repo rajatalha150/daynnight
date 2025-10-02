@@ -60,15 +60,15 @@ const products = [
 
 export default function BestSellers() {
   return (
-    <section className="py-16">
+    <section className="py-16 bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+        <h2 className="text-3xl font-bold text-center text-gray-100 mb-12">
           Best Sellers
         </h2>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {products.map((product) => (
-            <div key={product.id} className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow group">
+            <div key={product.id} className="bg-gray-800 rounded-lg shadow-sm hover:shadow-md transition-shadow group border border-gray-700">
               <div className="relative overflow-hidden rounded-t-lg">
                 <img
                   src={product.image}
@@ -87,7 +87,7 @@ export default function BestSellers() {
               </div>
               
               <div className="p-4">
-                <h3 className="font-medium text-gray-900 mb-2 line-clamp-2">{product.name}</h3>
+                <h3 className="font-medium text-gray-100 mb-2 line-clamp-2">{product.name}</h3>
                 
                 <div className="flex items-center mb-2">
                   <div className="flex items-center">
@@ -100,14 +100,14 @@ export default function BestSellers() {
                       />
                     ))}
                   </div>
-                  <span className="text-sm text-gray-600 ml-2">({product.reviews})</span>
+                  <span className="text-sm text-gray-400 ml-2">({product.reviews})</span>
                 </div>
                 
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center space-x-2">
-                    <span className="text-lg font-bold text-gray-900">${product.price}</span>
+                    <span className="text-lg font-bold text-gray-100">${product.price}</span>
                     {product.originalPrice && (
-                      <span className="text-sm text-gray-500 line-through">${product.originalPrice}</span>
+                      <span className="text-sm text-gray-400 line-through">${product.originalPrice}</span>
                     )}
                   </div>
                 </div>
