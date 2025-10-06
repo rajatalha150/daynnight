@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: daynnight-postgres
+    environment:
+      POSTGRES_DB: daynnight_db
+      POSTGRES_USER: daynnight
+      POSTGRES_PASSWORD: daynnight123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/setup-database.sql:/docker-entrypoint-initdb.d/setup-database.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - daynnight-network
+
+  # Next.js Application
+  app:
+    build: .
+    container_name: daynnight-app
+    environment:
+      - NODE_ENV=production
+      - POSTGRES_URL=postgres://daynnight:daynnight123@postgres:5432/daynnight_db
+      - POSTGRES_PRISMA_URL=postgres://daynnight:daynnight123@postgres:5432/daynnight_db
+      - POSTGRES_URL_NON_POOLING=postgres://daynnight:daynnight123@postgres:5432/daynnight_db
+      - POSTGRES_USER=daynnight
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PASSWORD=daynnight123
+      - POSTGRES_DATABASE=daynnight_db
+      - NEXTAUTH_URL=http://localhost:3000
+      - NEXTAUTH_SECRET=daynnight-secret-key-2024-auth-jwt-token
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    networks:
+      - daynnight-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  daynnight-network:
+    driver: bridge

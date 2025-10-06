@@ -76,7 +76,7 @@ export default function AdminDashboard() {
 
         <div className="bg-white rounded-lg shadow p-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <a
               href="/admin/products"
               className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
@@ -97,6 +97,13 @@ export default function AdminDashboard() {
             >
               <h3 className="font-medium text-gray-900">View Orders</h3>
               <p className="text-sm text-gray-600 mt-1">Process and manage orders</p>
+            </a>
+            <a
+              href="/admin/inventory"
+              className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+              <h3 className="font-medium text-gray-900">Manage Inventory</h3>
+              <p className="text-sm text-gray-600 mt-1">Track and update stock levels</p>
             </a>
           </div>
         </div>

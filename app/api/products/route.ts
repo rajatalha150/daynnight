@@ -9,12 +9,12 @@ export async function GET(request: NextRequest) {
   try {
     const result = await getProducts(limit, categoryId ? parseInt(categoryId) : undefined)
     if (result.success) {
-      return NextResponse.json({ products: result.products })
+      return NextResponse.json({ success: true, products: result.products })
     } else {
-      return NextResponse.json({ error: 'Failed to fetch products' }, { status: 500 })
+      return NextResponse.json({ success: false, error: 'Failed to fetch products' }, { status: 500 })
     }
   } catch (error) {
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 })
   }
 }
 

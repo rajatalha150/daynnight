@@ -1,4 +1,9 @@
-import { Star, ShoppingCart } from 'lucide-react'
+'use client'
+
+import { Star, ShoppingCart, Heart } from 'lucide-react'
+import { useCart } from '@/contexts/CartContext'
+import { useSession } from 'next-auth/react'
+import { useState } from 'react'
 
 const products = [
   {
@@ -58,6 +63,79 @@ const products = [
   }
 ]
 
+function ProductActions({ product }: { product: any }) {
+  const { dispatch } = useCart()
+  const { data: session } = useSession()
+  const [isInWishlist, setIsInWishlist] = useState(false)
+
+  const handleAddToCart = () => {
+    dispatch({
+      type: 'ADD_ITEM',
+      payload: {
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image_url: product.image
+      }
+    })
+  }
+
+  const handleWishlistToggle = async () => {
+    if (!session) {
+      window.location.href = '/auth/signin'
+      return
+    }
+
+    try {
+      if (isInWishlist) {
+        const response = await fetch(`/api/wishlist?productId=${product.id}`, {
+          method: 'DELETE'
+        })
+        if (response.ok) {
+          setIsInWishlist(false)
+        }
+      } else {
+        const response = await fetch('/api/wishlist', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ productId: product.id })
+        })
+        if (response.ok) {
+          setIsInWishlist(true)
+        }
+      }
+    } catch (error) {
+      console.error('Wishlist error:', error)
+    }
+  }
+
+  return (
+    <div className="space-y-2">
+      <div className="flex space-x-2">
+        <button 
+          onClick={handleAddToCart}
+          className="flex-1 bg-primary-500 hover:bg-primary-600 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center justify-center space-x-2"
+        >
+          <ShoppingCart className="h-4 w-4" />
+          <span>Add to Cart</span>
+        </button>
+        <button
+          onClick={handleWishlistToggle}
+          className={`p-2 rounded-lg border transition-colors ${
+            isInWishlist 
+              ? 'bg-red-50 border-red-200 text-red-600' 
+              : 'bg-gray-50 border-gray-200 text-gray-600 hover:text-red-600'
+          }`}
+        >
+          <Heart className={`h-4 w-4 ${isInWishlist ? 'fill-current' : ''}`} />
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export default function BestSellers() {
   return (
     <section className="py-16 bg-gray-900">
@@ -69,6 +147,7 @@ export default function BestSellers() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {products.map((product) => (
             <div key={product.id} className="bg-gray-800 rounded-lg shadow-sm hover:shadow-md transition-shadow group border border-gray-700">
+              <a href={`/product/${product.id}`} className="block">
               <div className="relative overflow-hidden rounded-t-lg">
                 <img
                   src={product.image}
@@ -86,8 +165,11 @@ export default function BestSellers() {
                 )}
               </div>
               
+              </a>
               <div className="p-4">
-                <h3 className="font-medium text-gray-100 mb-2 line-clamp-2">{product.name}</h3>
+                <a href={`/product/${product.id}`}>
+                  <h3 className="font-medium text-gray-100 mb-2 line-clamp-2 hover:text-gray-300">{product.name}</h3>
+                </a>
                 
                 <div className="flex items-center mb-2">
                   <div className="flex items-center">
@@ -112,11 +194,15 @@ export default function BestSellers() {
                   </div>
                 </div>
                 
-                <button className="w-full bg-primary-500 hover:bg-primary-600 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center justify-center space-x-2">
-                  <ShoppingCart className="h-4 w-4" />
-                  <span>Add to Cart</span>
-                </button>
-              </div>
+                <div className="p-4">
+                  <a
+                    href={`/product/${product.id}`}
+                    className="w-full bg-primary-500 hover:bg-primary-600 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center justify-center space-x-2 mb-2 block text-center"
+                  >
+                    <span>View Details</span>
+                  </a>
+                  <ProductActions product={product} />
+                </div>
             </div>
           ))}
         </div>
